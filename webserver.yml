@@ -1,0 +1,32 @@
+
+- name: install and configure Apache web server
+  hosts: target
+  become: yes
+
+  vars:
+    packages:
+      - httpd
+      - git
+      - wget
+    service_name: httpd
+    index_message: "<h1>Welcome to My Automated Ansible Server</h1>"
+
+  tasks:
+
+    - name: Install package
+      yum:
+        name: "{{ item  }}"
+        state: present
+      loop: "{{ packages }}"  
+      when: ansible_os_family == "RedHat"
+
+    - name: Start and enable service
+      service:
+        name: "{{ service_name }}"
+        state: started
+        enabled: yes
+
+    - name: Copy custom index file
+      copy:
+        content: "{{ index_message }}"
+        dest: /var/www/html/index.html
