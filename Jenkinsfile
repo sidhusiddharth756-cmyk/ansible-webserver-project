@@ -11,7 +11,7 @@ pipeline {
 
         stage('Run Ansible Playbook') {
             steps {
-                sh 'ansible-playbook webserver.yml -i inventory'
+                sh 'ansible-playbook webserver.yml'
             }
         }
 
